@@ -653,6 +653,8 @@ const en: Dictionary = {
   "settings.outstandingBalance": "Outstanding balance",
   "settings.balanceOwed": "You owe {{amount}} at {{shop}}.",
   "settings.noBalance": "No balance.",
+  "settings.noShopsYet": "You haven't joined any shops yet.",
+  "settings.findShops": "Find shops",
   "settings.leaveShop": "Leave this shop",
   "settings.leaveShopHint":
     "You will no longer see this shop's khata. The shop keeps its record of anything you owe.",
@@ -895,6 +897,8 @@ const ps: Dictionary = {
   "settings.outstandingBalance": "... (placeholder, review needed)",
   "settings.balanceOwed": "... (placeholder, review needed)",
   "settings.noBalance": "... (placeholder, review needed)",
+  "settings.noShopsYet": "... (placeholder, review needed)",
+  "settings.findShops": "... (placeholder, review needed)",
   "settings.leaveShop": "... (placeholder, review needed)",
   "settings.leaveShopHint": "... (placeholder, review needed)",
   "settings.confirmLeave": "... (placeholder, review needed)",

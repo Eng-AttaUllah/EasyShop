@@ -15,13 +15,13 @@
   /* Project palette (names used in the documentation) */
   --bg-base: #ffffff;
   --bg-surface: #ffffff;
-  --bg-subtle: #f7faf9;
-  --bg-tint: #ecfdf5;
+  --bg-subtle: #f0fdf4;
+  --bg-tint: #dcfce7;
   --text-primary: #17181a;
   --text-muted: #6b7280;
-  --accent-primary: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: #ecfdf5;
+  --accent-primary: #15803d;
+  --accent-hover: #166534;
+  --accent-soft: #dcfce7;
   --accent-money: #b45309;
   --accent-money-hover: #92400e;
   --accent-money-soft: #fef3c7;
@@ -51,9 +51,9 @@
   --border: var(--border-default);
   --input: var(--border-default);
   --ring: var(--accent-primary);
-  --chart-1: #0f766e;
+  --chart-1: #15803d;
   --chart-2: #b45309;
-  --chart-3: #5eead4;
+  --chart-3: #4ade80;
   --chart-4: #64748b;
   --chart-5: #17181a;
   --radius: 0.75rem;
@@ -171,7 +171,8 @@ html[lang="ps"] {
    * hairline border plus a soft lift to stay distinct. Inputs and selects use
    * `rounded-lg`, so they are not affected.
    */
-  .rounded-xl.border.border-line.bg-surface {
+  .rounded-xl.border.border-line.bg-surface,
+  .rounded-2xl.border.border-line.bg-surface {
     box-shadow: var(--card-shadow);
   }
 }

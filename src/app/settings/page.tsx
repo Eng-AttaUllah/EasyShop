@@ -249,7 +249,13 @@ export default async function SettingsPage() {
         </section>
       ) : isCustomer ? (
         <p className="mt-3 text-sm text-ink-muted">
-          {t("settings.noBalance")}
+          {t("settings.noShopsYet")}{" "}
+          <Link
+            href="/shops"
+            className="text-brand underline hover:text-brand-hover"
+          >
+            {t("settings.findShops")}
+          </Link>
         </p>
       ) : null}
 

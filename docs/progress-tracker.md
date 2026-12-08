@@ -4,26 +4,19 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Phase 13 — Multi-shop accounts: **13.1 (specification), 13.2 (schema, membership,
-  backfill), and 13.3 (tenancy plumbing) Complete; 13.4 next.** Phases 0–12 and their
-  follow-up units are complete on `main`.
+- Phase 13 — Multi-shop accounts: **Complete.** Units 13.1–13.7 all done. All 260 tests pass,
+  typecheck, lint, and production build all pass.
 
 ## Current Goal
 
-- Unit 13.3 added `shopId` as an explicit first parameter to every function in
-  `products`, `customers`, `sales`, `expenses`, `cash`, `reports`, `camera`, `settings`,
-  and `assistant` (queries, services, proposal tools, and confirmation tools), scoped
-  every `where`, duplicate check, and transaction by it, and threaded the shop through
-  all UI call sites via `requireShopkeeper()` / `requireActiveMembership()`. The JWT still
-  carries no shop id; the shop is resolved per request from membership. Verified:
-  typecheck, lint, **232/232 tests**, and production build all pass. Existing single-shop
-  behaviour is unchanged until unit 13.4 makes `shopId` required and adds composite
-  uniqueness.
-- Next unit: **13.4** — make `shopId` required on every business table, add composite
-  uniques (`shopId + nameNormalized`, `shopId + barcode`, `shopId + sale number`,
-  `shopId + businessDate`), move `accountType` onto `User`, drop `User.customerId`/`role`
-  in favour of `ShopMembership`, and write the second migration. Every commit stays
-  buildable and green.
+- **UI refresh — customer areas (green palette):** applying the AI Grocery Delivery / Fresh Food
+  design direction to customer-facing screens. Token table in `docs/ui-context.md` updated to
+  fresh green (`--accent-primary #15803D`); logo, `globals.css`, and `/login`, `/sign-up`,
+  `/shops`, `/khata`, `/settings` screens still to restyle. Style language only — no cart,
+  delivery, or e-commerce features copied, no assets reused from the reference.
+- Unit 13.7 follow-up: customer settings options (leave shop, cancel join request) — **Complete**
+  and committed as `1612d2a`; `requireUser()` replaces `requireActiveMembership()` on Settings so
+  membership-less customers can change their password and sign out.
 
 ## Completed
 
@@ -649,9 +642,9 @@ Update this file after every meaningful implementation change.
   (applied automatically to the standard `rounded-xl border border-line bg-surface` card).
   Added two accent colours: a **money amber** (`--accent-money` `#B45309`) for the sell
   screen's Complete sale / Record credit sale CTA and mobile total and for the revenue stat
-  card's top accent, and a **mint tint** (`--bg-tint` / `--accent-soft` `#ECFDF5`) for the
+  card's top accent, and a **green tint** (`--bg-tint` / `--accent-soft` `#DCFCE7`) for the
   active nav pill and the More card hover. Stat cards gained a tone-coloured top accent bar;
-  the sign-in card gained a teal top border; chart tokens were retuned (teal, amber, mint,
+  the sign-in card gained a green top border; chart tokens were retuned (green, amber, mint,
   slate, ink). All AA contrast checks pass. Verified over HTTP: dashboard accents
   (money/brand/brand/error), both sell CTAs, the More hover, and the login border.
 - Test infrastructure: the default Vitest timeout was raised from 5s to 15s. bcrypt hashing
@@ -685,13 +678,13 @@ Update this file after every meaningful implementation change.
 
 - Post-phase unit — Settings and password change: **Complete** (`/settings` page with
   Account, Security, and About sections; header hamburger menu; owner password rotated to
-  the value in `.env`). Section bar active state: **Complete**. White-base palette with teal
-  + money amber + mint accents: **Complete**. Renamed to **EasyShop**: **Complete**.
+  the value in `.env`). Section bar active state: **Complete**. White-base palette with green + money amber accents:
+  **Complete**. Renamed to **EasyShop**: **Complete**.
   Phase 13.1 (multi-shop specification in the docs): **Complete**.
 
 ## Current Goal
 
-- Phase 13 — Multi-shop accounts: **Complete.** Units 13.1–13.7 all done. All 253 tests pass,
+- Phase 13 — Multi-shop accounts: **Complete.** Units 13.1–13.7 all done. All 260 tests pass,
   typecheck, lint, and production build all pass.
 
 ## Completed
@@ -708,16 +701,21 @@ Update this file after every meaningful implementation change.
   - Account recovery decision documented below
   - Camera per-shop routing decision documented below
   - Customer signup → /shops flow fixed: requireUser() replaces requireActiveMembership() in shops page and join action so newly registered customers (who have no ShopMembership yet) can search and request to join a shop
+- Customer settings options: leave shop and cancel join request added to Settings (My shops section, audited REMOVED status, ledger Customer record kept with the shop), requireUser() guard so membership-less customers can change their password and sign out
 
 ## Next Up
 
-- Then 13.7 remaining: account-recovery decision, camera per-shop routing decision, docs sync, and full verification.
-- Optional parallel polish still pending elsewhere: Pashto speaker review of the dictionary
-  strings (it must also cover the new Phase 13 strings); overnight camera run to tune the
-  motion threshold and cooldown; real-browser QA at 360px.
-- The Phase 12 recommendation is GO for a hint-only feature after a multi-subject
-  evaluation — that future feature is a new decision for the owner, not part of any
-  current phase.
+- UI refresh — customer areas: restyle /login, /sign-up, /shops, /khata, /settings with the
+  fresh green tokens and rounded-card language; build + full test + lint after each screen,
+  then a 360px phone check in both languages.
+- Customer deadlocks to close: /customers/khata still uses requireActiveMembership() (membership-less
+  customers bounced to /login instead of a "no shops yet" empty state); Settings empty state shows
+  "No balance." instead of guiding to /shops.
+- Production deployment: host with persistent disk + HTTPS + secure cookies + off-server SQLite
+  backups; Vercel preview currently fails (VERCEL_TOKEN unset; no DATABASE_URL on preview).
+- Optional parallel polish: Pashto speaker review of dictionary strings (Phase 13 + customer
+  settings keys still marked draft); overnight camera run to tune motion threshold and cooldown;
+  face-recognition hint feature (Phase 12 spike recommended GO — owner decision).
 
 ## Open Questions
 

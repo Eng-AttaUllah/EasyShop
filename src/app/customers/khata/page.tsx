@@ -1,8 +1,9 @@
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { prisma } from "@/lib/db";
 import { formatDateTime, formatPaisa } from "@/lib/format";
-import { requireActiveMembership } from "@/lib/require-user";
+import { requireUser } from "@/lib/require-user";
 import { t } from "@/lib/i18n";
 import {
   buildStatementText,
@@ -13,13 +14,20 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function CustomerKhataPage() {
-  const { shop, membership } = await requireActiveMembership();
-  const customer = membership.customer;
+  const user = await requireUser();
 
-  if (!customer) {
+  const membership = await prisma.shopMembership.findFirst({
+    where: { userId: user.id, status: "ACTIVE", role: "CUSTOMER" },
+    include: { shop: true, customer: true },
+  });
+
+  const shop = membership?.shop;
+  const customer = membership?.customer;
+
+  if (!shop || !customer) {
     return (
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="w-full max-w-sm rounded-xl border border-line bg-surface p-6">
+        <div className="w-full max-w-sm rounded-2xl border border-line bg-surface p-6">
           <p className="text-sm font-semibold text-brand">{await t("app.name")}</p>
           <h1 className="mt-2 text-2xl font-semibold">
             {await t("customerKhata.title")}
@@ -88,15 +96,15 @@ export default async function CustomerKhataPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-line bg-surface p-4">
+        <div className="rounded-2xl border border-line bg-surface p-4">
           <p className="text-sm text-ink-muted">{outstandingBalanceLabel}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums">
+          <p className="mt-1 text-3xl font-semibold tabular-nums text-brand">
             {formatPaisa(balancePaisa)}
           </p>
         </div>
       </div>
 
-      <section className="rounded-xl border border-line bg-surface p-5">
+      <section className="rounded-2xl border border-line bg-surface p-5">
         <h2 className="text-lg font-semibold">{transactionHistoryLabel}</h2>
 
         {history.length === 0 ? (

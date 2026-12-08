@@ -25,7 +25,7 @@ export default async function ShopsPage({
   if (!limit.allowed) {
     return (
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
-        <div className="rounded-xl border border-dashed border-line bg-surface p-10 text-center">
+        <div className="rounded-2xl border border-line bg-surface p-10 text-center">
           <p className="font-medium text-error">
             {t("shops.searchRateLimited")}
           </p>
@@ -78,7 +78,7 @@ export default async function ShopsPage({
       </form>
 
       {shops.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line bg-surface p-10 text-center">
+        <div className="rounded-2xl border border-line bg-surface p-10 text-center">
           <p className="font-medium">
             {search ? t("shops.noShopMatches", { search }) : t("shops.noShops")}
           </p>
@@ -93,7 +93,7 @@ export default async function ShopsPage({
           {shops.map((shop) => (
             <li
               key={shop.id}
-              className="rounded-xl border border-line bg-surface p-4"
+              className="rounded-2xl border border-line bg-surface p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>

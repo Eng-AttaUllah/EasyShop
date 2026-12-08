@@ -12,7 +12,7 @@ export default function SignUpPage() {
 
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-10">
-      <div className="w-full max-w-sm rounded-xl border border-line bg-surface p-6">
+      <div className="w-full max-w-sm rounded-2xl border border-line bg-surface p-6">
         <p className="flex items-center gap-2 text-sm font-semibold text-brand">
           {t("app.name")}
         </p>
@@ -28,13 +28,13 @@ export default function SignUpPage() {
         <div className="mt-0 flex flex-col gap-3">
           <Link
             href="/sign-up/shopkeeper"
-            className="w-full flex shrink-0 items-center justify-between rounded-lg border border-border bg-background hover:bg-muted hover:text-foreground px-5 py-3 text-sm font-medium transition-colors text-ink"
+            className="w-full flex shrink-0 items-center justify-between rounded-xl border border-border bg-background hover:bg-brand-soft px-5 py-3 text-sm font-medium transition-colors text-ink text-brand"
           >
             {t("signUp.shopkeeper")}
           </Link>
           <Link
             href="/sign-up/customer"
-            className="w-full flex shrink-0 items-center justify-between rounded-lg border border-border bg-background hover:bg-muted hover:text-foreground px-5 py-3 text-sm font-medium transition-colors text-ink"
+            className="w-full flex shrink-0 items-center justify-between rounded-xl border border-border bg-background hover:bg-brand-soft px-5 py-3 text-sm font-medium transition-colors text-ink text-brand"
           >
             {t("signUp.customer")}
           </Link>
